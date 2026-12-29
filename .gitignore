@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+node_modules/
+vendor/
+composer.lock
+*.tgz
+*.whl
+*.tar.gz
+*.zip
+.DS_Store

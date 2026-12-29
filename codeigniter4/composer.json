@@ -1,0 +1,28 @@
+{
+    "name": "vismrit/sdk-codeigniter4",
+    "description": "CodeIgniter 4 Service, Config, Library & Helper integration for the Vismrit Tech Unified SDK (Meta, API Gateway, Licensing, OAuth SSO & Ads Platform).",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["codeigniter4", "ci4", "vismrit", "meta", "licensing", "sso", "ads", "sdk"],
+    "homepage": "https://vismrit.tech/developers",
+    "authors": [
+        {
+            "name": "Vismrit Tech",
+            "email": "developers@vismrit.tech"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "codeigniter4/framework": "^4.4",
+        "vismrit/sdk": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Vismrit\\CodeIgniter4\\": "src/"
+        },
+        "files": [
+            "src/Helpers/vismrit_helper.php"
+        ]
+    },
+    "minimum-stability": "stable"
+}

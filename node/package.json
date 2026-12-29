@@ -1,0 +1,46 @@
+{
+  "name": "@vismrit/sdk",
+  "version": "1.0.0",
+  "description": "Official all-in-one Node.js & TypeScript SDK for Vismrit Tech: Meta Suite v3, API Gateway, Ed25519 Licensing, OAuth2/OIDC SSO, and VTS Ads Network (Publisher & Advertiser).",
+  "license": "MIT",
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    }
+  },
+  "files": [
+    "src/",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/sdk.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "vismrit",
+    "meta",
+    "whatsapp",
+    "instagram",
+    "facebook",
+    "licensing",
+    "oauth2",
+    "sso",
+    "ads",
+    "sdk"
+  ],
+  "author": "Vismrit Tech <developers@vismrit.tech>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mauryan-nks/vismrit-sdk.git",
+    "directory": "node"
+  },
+  "homepage": "https://vismrit.tech/developers"
+}

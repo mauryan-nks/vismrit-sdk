@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vismrit-sdk"
+version = "1.0.0"
+description = "Official all-in-one SDK for Vismrit Tech: Meta Suite v3, API Gateway, Ed25519 Licensing, OAuth2/OIDC SSO, and VTS Ads Network (Publisher & Advertiser)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Vismrit Tech", email = "developers@vismrit.tech" }
+]
+keywords = ["vismrit", "meta", "whatsapp", "instagram", "facebook", "licensing", "oauth2", "sso", "ads", "sdk"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+  "cryptography>=41.0.0"
+]
+
+[project.urls]
+Homepage = "https://vismrit.tech"
+Repository = "https://github.com/mauryan-nks/vismrit-sdk"
+Documentation = "https://vismrit.tech/developers"
+
+[tool.setuptools.packages.find]
+include = ["vismrit_sdk*"]

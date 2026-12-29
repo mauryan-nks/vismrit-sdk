@@ -1,0 +1,125 @@
+name: Multi-Language SDK CI & Release
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*', 'go/v*' ]
+  pull_request:
+
+jobs:
+  python-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install, test & build Python package
+        working-directory: python
+        run: |
+          python -m pip install --upgrade pip build
+          pip install -e .
+          python -m unittest discover -s tests -v
+          python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: python/dist/*
+
+  php-and-ci4-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, json, sodium
+          tools: composer
+      - name: Validate & test PHP + CodeIgniter 4 SDKs
+        run: |
+          find php codeigniter4 -name '*.php' -print0 | xargs -0 -n1 php -l
+          composer --working-dir=php validate --strict
+          composer --working-dir=codeigniter4 validate --strict
+          php php/tests/run_tests.php
+          php codeigniter4/tests/run_tests.php
+          mkdir -p artifacts
+          (cd php && zip -r ../artifacts/vismrit-php-sdk.zip composer.json README.md src/)
+          (cd codeigniter4 && zip -r ../artifacts/vismrit-ci4-sdk.zip composer.json README.md src/)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-dist
+          path: artifacts/*
+
+  node-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test & pack Node SDK
+        working-directory: node
+        run: |
+          node --test tests/sdk.test.mjs
+          npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: node-dist
+          path: node/*.tgz
+
+  go-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Vet & test Go SDK
+        working-directory: go
+        run: |
+          go vet ./...
+          go test -v -race ./...
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [ python-sdk, php-and-ci4-sdk, node-sdk, go-sdk ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          ls -lh release-assets/
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" release-assets/* --clobber
+          else
+            gh release create "$TAG_NAME" release-assets/* --title "Vismrit SDK $TAG_NAME" --generate-notes
+          fi
+      - name: Publish to PyPI (when PYPI_API_TOKEN configured)
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          if [ -z "${TWINE_PASSWORD}" ]; then
+            echo "PYPI_API_TOKEN secret not set; skipping PyPI upload (GitHub Release assets published)."
+            exit 0
+          fi
+          python -m pip install --upgrade twine
+          twine upload release-assets/*.whl release-assets/*.tar.gz
+      - name: Publish to npm (when NPM_TOKEN configured)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "NPM_TOKEN secret not set; skipping npm publish (GitHub Release tarball published)."
+            exit 0
+          fi
+          npm config set //registry.npmjs.org/:_authToken="$NODE_AUTH_TOKEN"
+          npm publish release-assets/*.tgz --access public
