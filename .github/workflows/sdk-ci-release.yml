@@ -74,6 +74,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
+          cache: false
       - name: Vet & test Go SDK
         working-directory: go
         run: |
@@ -97,10 +98,10 @@ jobs:
           TAG_NAME: ${{ github.ref_name }}
         run: |
           ls -lh release-assets/
-          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release upload "$TAG_NAME" release-assets/* --clobber
+          if gh release view "$TAG_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG_NAME" release-assets/* --title "Vismrit SDK $TAG_NAME" --generate-notes
+            gh release create "$TAG_NAME" release-assets/* --repo "$GITHUB_REPOSITORY" --title "Vismrit SDK $TAG_NAME" --generate-notes
           fi
       - name: Publish to PyPI (when PYPI_API_TOKEN configured)
         env:
