@@ -1,6 +1,10 @@
-# Vismrit PHP SDK (`vismrit/sdk`)
+# Vismrit Tech PHP SDK (`vismrit-tech/sdk`)
 
 Requires PHP 8.1+ with `ext-curl`, `ext-json`, and `ext-sodium`.
+
+```bash
+composer require vismrit-tech/sdk
+```
 
 ```php
 use Vismrit\Sdk\VismritClient;

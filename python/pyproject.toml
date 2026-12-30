@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vismrit-sdk"
+name = "vismrit-techSDK"
 version = "1.0.0"
 description = "Official all-in-one SDK for Vismrit Tech: Meta Suite v3, API Gateway, Ed25519 Licensing, OAuth2/OIDC SSO, and VTS Ads Network (Publisher & Advertiser)."
 readme = "README.md"
@@ -35,4 +35,4 @@ Repository = "https://github.com/mauryan-nks/vismrit-sdk"
 Documentation = "https://vismrit.tech/developers"
 
 [tool.setuptools.packages.find]
-include = ["vismrit_sdk*"]
+include = ["vismrit_sdk*", "vismrit_techsdk*"]

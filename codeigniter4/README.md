@@ -1,6 +1,10 @@
-# Vismrit CodeIgniter 4 SDK (`vismrit/sdk-codeigniter4`)
+# Vismrit Tech CodeIgniter 4 SDK (`vismrit-tech/sdk-codeigniter4`)
 
 Native CI4 Configuration, Service (`Services::vismrit()`), Library, and Helpers (`vismrit_sdk()`).
+
+```bash
+composer require vismrit-tech/sdk-codeigniter4
+```
 
 ## Configuration (`.env`)
 

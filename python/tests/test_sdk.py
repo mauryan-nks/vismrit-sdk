@@ -9,6 +9,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 from vismrit_sdk import LicenseClient, SsoClient, VismritApiError, VismritClient, VismritSignatureError
+import vismrit_techsdk
 
 
 def _b64url(data: bytes) -> str:
@@ -164,6 +165,11 @@ class VismritPythonSdkTests(unittest.TestCase):
         with self.assertRaises(VismritApiError) as ctx:
             self.client.gateway.call("missing_endpoint", method="GET")
         self.assertEqual(ctx.exception.status_code, 404)
+
+
+    def test_namespace_alias(self):
+        self.assertIs(vismrit_techsdk.VismritClient, VismritClient)
+        self.assertIs(vismrit_techsdk.SsoClient, SsoClient)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "name": "@vismrit/sdk",
+  "name": "vismrit-techsdk",
   "version": "1.0.0",
   "description": "Official all-in-one Node.js & TypeScript SDK for Vismrit Tech: Meta Suite v3, API Gateway, Ed25519 Licensing, OAuth2/OIDC SSO, and VTS Ads Network (Publisher & Advertiser).",
   "license": "MIT",
@@ -39,7 +39,7 @@
   "author": "Vismrit Tech <developers@vismrit.tech>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mauryan-nks/vismrit-sdk.git",
+    "url": "git+https://github.com/mauryan-nks/vismrit-sdk.git",
     "directory": "node"
   },
   "homepage": "https://vismrit.tech/developers"

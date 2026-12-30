@@ -1,5 +1,5 @@
 {
-    "name": "vismrit/sdk",
+    "name": "vismrit-tech/sdk",
     "description": "Official all-in-one PHP SDK for Vismrit Tech: Meta Suite v3, API Gateway, Ed25519 Licensing, OAuth2/OIDC SSO, and VTS Ads Network (Publisher & Advertiser).",
     "type": "library",
     "license": "MIT",

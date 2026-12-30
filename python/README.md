@@ -1,7 +1,7 @@
-# Vismrit Python SDK (`vismrit-sdk`)
+# Vismrit Tech Python SDK (`vismrit-techSDK`)
 
 ```bash
-pip install git+https://github.com/mauryan-nks/vismrit-sdk.git#subdirectory=python
+pip install vismrit-techSDK
 ```
 
 ```python

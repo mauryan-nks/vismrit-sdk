@@ -1,9 +1,13 @@
-# Vismrit Node.js & TypeScript SDK (`@vismrit/sdk`)
+# Vismrit Tech Node.js & TypeScript SDK (`vismrit-techsdk`)
 
 Zero-dependency ESM + CommonJS + TypeScript SDK for Node 18+.
 
+```bash
+npm install vismrit-techsdk
+```
+
 ```js
-import { VismritClient, SsoClient } from '@vismrit/sdk';
+import { VismritClient, SsoClient } from 'vismrit-techsdk';
 
 const vismrit = new VismritClient({ apiKey: process.env.VISMRIT_API_KEY });
 

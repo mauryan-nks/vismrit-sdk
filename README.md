@@ -14,10 +14,10 @@ Unified multi-language SDK covering the complete Vismrit Tech developer ecosyste
 
 | Target | Package / Module | Directory | Quick Install / Setup |
 | --- | --- | --- | --- |
-| **Python 3.9+** | `vismrit-sdk` | [`python/`](./python/) | `pip install vismrit-sdk` (or `pip install git+https://github.com/mauryan-nks/vismrit-sdk.git#subdirectory=python`) |
-| **PHP 8.1+** | `vismrit/sdk` | [`php/`](./php/) | `composer require vismrit/sdk` |
-| **CodeIgniter 4** | `vismrit/sdk-codeigniter4` | [`codeigniter4/`](./codeigniter4/) | `composer require vismrit/sdk-codeigniter4` -> `service('vismrit')` or `vismrit_sdk()` |
-| **Node.js 18+ / TS** | `@vismrit/sdk` | [`node/`](./node/) | `npm install @vismrit/sdk` (or GitHub subdir / release tarball) |
+| **Python 3.9+** | `vismrit-techSDK` | [`python/`](./python/) | `pip install vismrit-techSDK` |
+| **PHP 8.1+** | `vismrit-tech/sdk` | [`php/`](./php/) | `composer require vismrit-tech/sdk` |
+| **CodeIgniter 4** | `vismrit-tech/sdk-codeigniter4` | [`codeigniter4/`](./codeigniter4/) | `composer require vismrit-tech/sdk-codeigniter4` -> `service('vismrit')` or `vismrit_sdk()` |
+| **Node.js 18+ / TS** | `vismrit-techsdk` | [`node/`](./node/) | `npm install vismrit-techsdk` |
 | **Go 1.22+** | `github.com/mauryan-nks/vismrit-sdk/go` | [`go/`](./go/) | `go get github.com/mauryan-nks/vismrit-sdk/go@v1.0.0` |
 
 ## Documentation & Credentials
